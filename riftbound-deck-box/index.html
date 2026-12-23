@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riftbound Deck Box</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Riftbound Deck Box</h1>
+<p id="status" role="status">Loading your decks…</p>
+<div id="app" hidden>
+<section>
+<form id="newDeck" class="row"><input id="newName" placeholder="New deck name" aria-label="New deck name" required maxlength="60"><button class="main">Create deck</button></form>
+<div class="row" id="pick" style="margin-top:.6rem"><select id="decks" aria-label="Choose deck"></select></div>
+</section>
+<div id="deck" hidden>
+<section>
+<div class="row"><input id="rename" aria-label="Deck name" maxlength="60"><button id="del">Delete deck</button></div>
+<div class="stats"><div><span class="num" id="avg">0</span>average cost</div><div><span class="num" id="total">0</span>cards</div></div>
+</section>
+<section>
+<h2>Add a card</h2>
+<form id="add">
+<label>Name<input id="name" required maxlength="80"></label>
+<div class="three">
+<label>Cost<input id="cost" type="number" min="0" step="1" value="0" required inputmode="numeric"></label>
+<label>Rune cost<input id="rune" type="number" min="0" step="1" value="0" required inputmode="numeric"></label>
+<label>Copies<input id="qty" type="number" min="1" step="1" value="1" required inputmode="numeric"></label>
+</div>
+<fieldset id="colors"><legend>Color (pick two for dual-color cards)</legend></fieldset>
+<button class="main">Add card</button>
+</form>
+</section>
+<section><h2>Cards</h2><ul id="list"></ul></section>
+</div>
+</div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
