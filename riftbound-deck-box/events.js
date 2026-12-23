@@ -1,0 +1,37 @@
+/* What buttons and forms do */
+function disarm(){armed=false;$("del").textContent="Delete deck"}
+$("tabDecks").onclick=()=>{tab="decks";render()};
+$("tabColl").onclick=()=>{tab="coll";disarm();render()};
+$("decks").onchange=e=>{current=e.target.value;disarm();render()};
+$("from").onchange=e=>{const c=cards.find(x=>x.id===e.target.value);if(c)move(c,current,1)};
+$("newDeck").onsubmit=e=>{
+  e.preventDefault();
+  const name=$("newName").value.trim();if(!name)return;
+  const d={id:uid(),name,created:Date.now()};
+  decks.push(d);current=d.id;$("newName").value="";disarm();saveDeck(d);render();
+};
+$("rename").onchange=e=>{
+  const d=decks.find(x=>x.id===current),v=e.target.value.trim();
+  if(d&&v){d.name=v;saveDeck(d)}
+  e.target.value=d.name;render();
+};
+$("del").onclick=()=>{
+  if(!armed){armed=true;$("del").textContent="Tap again to delete";return}
+  const id=current;decks=decks.filter(d=>d.id!==id);disarm();save(id,null);
+  cards.filter(c=>c.in[id]).forEach(c=>{delete c.in[id];saveCard(c)});
+  render();
+};
+$("add").onsubmit=e=>{
+  e.preventDefault();
+  const name=$("name").value.trim(),n=+$("qty").value;
+  if(!name)return;
+  let c=findName(name);
+  if(!c){
+    const colors=[...$("colors").querySelectorAll(":checked")].map(i=>i.value);
+    c={id:uid(),name,type:$("type").value,cost:+$("cost").value,rune:+$("rune").value,colors:colors.length?colors:["Colorless"],qty:0,in:{}};
+    cards.push(c);
+  }
+  c.qty+=n;
+  if(tab==="decks")c.in[current]=(c.in[current]||0)+n;
+  e.target.reset();saveCard(c);render();$("name").focus();
+};
