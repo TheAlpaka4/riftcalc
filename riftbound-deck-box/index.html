@@ -12,20 +12,25 @@
 <h1>Riftbound Deck Box</h1>
 <p id="status" role="status">Loading your decks…</p>
 <div id="app" hidden>
+<nav class="row"><button id="tabDecks">Decks</button><button id="tabColl">Collection</button></nav>
+<div id="decksView">
 <section>
 <form id="newDeck" class="row"><input id="newName" placeholder="New deck name" aria-label="New deck name" required maxlength="60"><button class="main">Create deck</button></form>
-<div class="row" id="pick" style="margin-top:.6rem"><select id="decks" aria-label="Choose deck"></select></div>
+<div class="row" id="pick"><select id="decks" aria-label="Choose deck"></select></div>
 </section>
-<div id="deck" hidden>
+<div id="deck">
 <section>
 <div class="row"><input id="rename" aria-label="Deck name" maxlength="60"><button id="del">Delete deck</button></div>
 <div class="stats"><div><span class="num" id="avg">0</span>average cost</div><div><span class="num" id="avgUnit">0</span>units</div><div><span class="num" id="avgSpell">0</span>spells</div><div><span class="num" id="total">0</span>cards</div></div>
 </section>
-<section>
-<h2>Add a card</h2>
+<section><h2>Cards in this deck</h2><div class="row"><select id="from" aria-label="Add a card from your collection"></select></div><ul id="list"></ul></section>
+</div>
+</div>
+<section id="addBox">
+<h2 id="addTitle"></h2>
 <form id="add">
 <label>Name<input id="name" required maxlength="80"></label>
-<label style="margin-top:.6rem">Type<br><select id="type"><option>Unit</option><option>Spell</option><option>Gear</option><option>Other</option></select></label>
+<label>Type<br><select id="type"><option>Unit</option><option>Spell</option><option>Gear</option><option>Other</option></select></label>
 <div class="three">
 <label>Cost<input id="cost" type="number" min="0" step="1" value="0" required inputmode="numeric"></label>
 <label>Rune cost<input id="rune" type="number" min="0" step="1" value="0" required inputmode="numeric"></label>
@@ -35,8 +40,7 @@
 <button class="main">Add card</button>
 </form>
 </section>
-<section><h2>Cards</h2><ul id="list"></ul></section>
-</div>
+<section id="collView"><h2>All cards</h2><ul id="coll"></ul></section>
 </div>
 </main>
 <script src="app.js"></script>
