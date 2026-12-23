@@ -1,8 +1,18 @@
 /* The Collection tab and screen refresh */
+$("fColor").append(...Object.keys(C).map(name=>new Option(name)));
+
+function matchesFilters(c){
+  const text=$("search").value.trim().toLowerCase(),color=$("fColor").value,type=$("fType").value;
+  return c.name.toLowerCase().includes(text)
+    &&(!color||c.colors.includes(color))
+    &&(!type||c.type===type)
+    &&(!$("fFree").checked||free(c)>0);
+}
+
 function renderCollection(){
   let group="";
   const out=[];
-  for(const c of [...cards].sort((a,b)=>colorKey(a).localeCompare(colorKey(b))||byCost(a,b))){
+  for(const c of cards.filter(matchesFilters).sort((a,b)=>colorKey(a).localeCompare(colorKey(b))||byCost(a,b))){
     const g=c.colors.join(" and ");
     if(g!==group){group=g;out.push(el("li",g,"group"))}
     const where=decks.filter(d=>c.in[d.id]).map(d=>d.name+" ×"+c.in[d.id]).join(", ");
@@ -27,7 +37,7 @@ function renderCollection(){
       }));
     out.push(li);
   }
-  $("coll").replaceChildren(...(out.length?out:[el("li","Your collection is empty. Add a card above.")]));
+  $("coll").replaceChildren(...(out.length?out:[el("li",cards.length?"No cards match these filters.":"Your collection is empty. Add a card above.")]));
 }
 
 function render(){

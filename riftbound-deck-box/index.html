@@ -25,6 +25,7 @@
 <section>
 <div class="row"><input id="rename" aria-label="Deck name" maxlength="60"><button id="del">Delete deck</button></div>
 <div class="stats"><div><span class="num" id="avg">0</span>average cost</div><div><span class="num" id="avgUnit">0</span>units</div><div><span class="num" id="avgSpell">0</span>spells</div><div><span class="num" id="total">0</span>cards</div></div>
+<div id="chart" role="list" aria-label="Cards per cost"></div>
 </section>
 <section><h2>Cards in this deck</h2><div class="row"><select id="from" aria-label="Add a card from your collection"></select></div><ul id="list"></ul></section>
 </div>
@@ -43,7 +44,13 @@
 <button class="main">Add card</button>
 </form>
 </section>
-<section id="collView"><h2>All cards</h2><ul id="coll"></ul></section>
+<section id="collView"><h2>All cards</h2>
+<div class="row filters">
+<input id="search" type="search" placeholder="Search by name" aria-label="Search by name">
+<select id="fColor" aria-label="Filter by color"><option value="">All colors</option></select>
+<select id="fType" aria-label="Filter by type"><option value="">All types</option><option>Unit</option><option>Spell</option><option>Gear</option><option>Other</option></select>
+<label class="chip"><input id="fFree" type="checkbox">Has free copies</label>
+</div><ul id="coll"></ul></section>
 </div>
 </main>
 <script src="config.js"></script>

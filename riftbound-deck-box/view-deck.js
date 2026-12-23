@@ -1,7 +1,23 @@
 /* The Decks tab */
+// One bar per cost, counting every copy in the deck.
+function renderChart(list,id){
+  const counts=[];
+  for(const c of list)counts[c.cost]=(counts[c.cost]||0)+c.in[id];
+  const most=Math.max(1,...counts.filter(Boolean));
+  $("chart").replaceChildren(...Array.from(counts,(n=0,cost)=>{
+    const column=el("div"),bar=el("i");
+    column.setAttribute("role","listitem");
+    column.setAttribute("aria-label",n+" cards with cost "+cost);
+    bar.style.height=(n/most*5)+"rem";
+    column.append(el("span",n),bar,el("b",cost));
+    return column;
+  }));
+}
+
 function renderDeck(d){
   if(document.activeElement!==$("rename"))$("rename").value=d.name;
   const list=cards.filter(c=>c.in[d.id]).sort(byCost);
+  renderChart(list,d.id);
   $("total").textContent=list.reduce((s,c)=>s+c.in[d.id],0);
   $("avg").textContent=average(list,d.id);
   $("avgUnit").textContent=average(list.filter(c=>c.type==="Unit"),d.id);
