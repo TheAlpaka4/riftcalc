@@ -23,12 +23,12 @@ legend{font-size:.85rem;color:var(--mute);margin-bottom:.3rem}
 .chip:has(:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .chip input{width:auto;margin:0;accent-color:var(--c)}
 .dot{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);display:inline-block}
-.stats{display:flex;gap:2rem;margin-top:.8rem}
+.stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:.8rem}
 .num{display:block;font-size:2.4rem;font-weight:700}
 ul{list-style:none;margin:0;padding:0}
-li{display:flex;align-items:center;gap:.6rem;padding:.5rem 0;border-top:1px solid var(--line)}
+li{flex-wrap:wrap;display:flex;align-items:center;gap:.6rem;padding:.5rem 0;border-top:1px solid var(--line)}
 li .cost{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;border:3px solid var(--accent);display:grid;place-items:center;font-weight:700}
-li .info{flex:1;min-width:0;overflow-wrap:anywhere}
+li .info{flex:1;min-width:8rem;overflow-wrap:anywhere}
 li small{display:flex;align-items:center;gap:.3rem;color:var(--mute);flex-wrap:wrap}
 li button{padding:.3rem .65rem}
 #status{color:var(--mute);font-size:.85rem}

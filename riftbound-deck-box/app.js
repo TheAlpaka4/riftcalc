@@ -38,14 +38,25 @@ function render(){
   if(document.activeElement!==$("rename"))$("rename").value=d.name;
   const n=d.cards.reduce((s,c)=>s+c.qty,0);
   $("total").textContent=n;
-  $("avg").textContent=n?(d.cards.reduce((s,c)=>s+c.cost*c.qty,0)/n).toFixed(2):"0";
+  const average=cards=>{
+    const count=cards.reduce((s,c)=>s+c.qty,0);
+    return count?(cards.reduce((s,c)=>s+c.cost*c.qty,0)/count).toFixed(2):"–";
+  };
+  $("avg").textContent=average(d.cards);
+  $("avgUnit").textContent=average(d.cards.filter(c=>c.type==="Unit"));
+  $("avgSpell").textContent=average(d.cards.filter(c=>c.type==="Spell"));
   const rows=[...d.cards].sort((a,b)=>a.cost-b.cost||a.name.localeCompare(b.name)).map(c=>{
     const li=el("li"),info=el("div",undefined,"info"),sm=el("small");
     for(const color of c.colors){const s=el("span",undefined,"dot");s.style.setProperty("--c",C[color]||C.Colorless);sm.append(s,color)}
     sm.append(", rune cost "+c.rune);
     info.append(el("div",c.qty+" × "+c.name),sm);
     const btn=(t,label,fn)=>{const b=el("button",t);b.type="button";b.setAttribute("aria-label",label+" "+c.name);b.onclick=()=>{fn();save();render()};return b};
-    li.append(el("span",c.cost,"cost"),info,
+    const type=el("select");
+    type.setAttribute("aria-label","Type of "+c.name);
+    type.append(...["Unit","Spell","Gear","Other"].map(t=>new Option(t)));
+    type.value=c.type||"Other";
+    type.onchange=()=>{c.type=type.value;save();render()};
+    li.append(el("span",c.cost,"cost"),info,type,
       btn("−","Remove one copy of",()=>{if(--c.qty<1)d.cards=d.cards.filter(x=>x!==c)}),
       btn("+","Add one copy of",()=>c.qty++),
       btn("Remove","Remove all copies of",()=>d.cards=d.cards.filter(x=>x!==c)));
@@ -77,7 +88,7 @@ $("add").onsubmit=e=>{
   if(!d||!name)return;
   const colors=[...$("colors").querySelectorAll(":checked")].map(i=>i.value);
   if(!colors.length)colors.push("Colorless");
-  d.cards.push({id:uid(),name,cost:+$("cost").value,rune:+$("rune").value,qty:+$("qty").value,colors});
+  d.cards.push({id:uid(),name,type:$("type").value,cost:+$("cost").value,rune:+$("rune").value,qty:+$("qty").value,colors});
   e.target.reset();save();render();$("name").focus();
 };
 
