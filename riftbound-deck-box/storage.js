@@ -2,7 +2,18 @@
 const copy=o=>JSON.parse(JSON.stringify(o));
 
 // Saves one deck or card, or deletes it when item is null.
+// True when the page was started with server.py.
+const onServer=location.protocol==="http:"&&!window.claude;
+
+function saveFile(){
+  const body=JSON.stringify({decks,cards},null,2);
+  queue=queue.then(()=>fetch("data.json",{method:"PUT",body}))
+    .then(r=>{if(!r.ok)throw new Error();$("status").textContent="Saved to data.json."})
+    .catch(()=>{$("status").textContent="Not saved. Is server.py still running?"});
+}
+
 function save(id,item,kind){
+  if(onServer){saveFile();return}
   if(!col){
     try{localStorage.setItem("riftbox",JSON.stringify({decks,cards}));$("status").textContent="Saved in this browser."}
     catch(e){$("status").textContent="Couldn’t save in this browser."}
