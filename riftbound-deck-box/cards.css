@@ -28,3 +28,8 @@ button:disabled{opacity:.4;cursor:default}
 .rune .dot{flex:none;border:1px solid var(--line)}
 .rune select{width:11rem}
 .rune input{width:5rem}
+
+/* Stats per color */
+#colorStats{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.colorStat{display:flex;flex-direction:column;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:.4rem .7rem;font-size:.9rem}
+.colorStat strong{display:flex;align-items:center;gap:.3rem}

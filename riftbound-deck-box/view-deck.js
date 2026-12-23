@@ -14,9 +14,26 @@ function renderChart(list,id){
   }));
 }
 
+// Card count and average cost per color. Dual-color cards count for both.
+function renderColorStats(list,id){
+  const boxes=[];
+  for(const [name,value] of Object.entries(C)){
+    const cards=list.filter(c=>c.colors.includes(name));
+    if(!cards.length)continue;
+    const box=el("div",undefined,"colorStat"),dot=el("span",undefined,"dot"),title=el("strong");
+    box.style.setProperty("--c",value);
+    title.append(dot,name);
+    const n=cards.reduce((s,c)=>s+c.in[id],0);
+    box.append(title,el("span",n+(n===1?" card":" cards")),el("span","average cost "+average(cards,id)));
+    boxes.push(box);
+  }
+  $("colorStats").replaceChildren(...boxes);
+}
+
 function renderDeck(d){
   if(document.activeElement!==$("rename"))$("rename").value=d.name;
   const list=cards.filter(c=>c.in[d.id]).sort(byCost);
+  renderColorStats(list,d.id);
   renderChart(list,d.id);
   renderRunes(d);
   $("total").textContent=list.reduce((s,c)=>s+c.in[d.id],0);
