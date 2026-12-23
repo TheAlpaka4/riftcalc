@@ -18,6 +18,7 @@ function renderDeck(d){
   if(document.activeElement!==$("rename"))$("rename").value=d.name;
   const list=cards.filter(c=>c.in[d.id]).sort(byCost);
   renderChart(list,d.id);
+  renderRunes(d);
   $("total").textContent=list.reduce((s,c)=>s+c.in[d.id],0);
   $("avg").textContent=average(list,d.id);
   $("avgUnit").textContent=average(list.filter(c=>c.type==="Unit"),d.id);

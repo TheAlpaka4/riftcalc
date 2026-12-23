@@ -26,6 +26,11 @@
 <div class="row"><input id="rename" aria-label="Deck name" maxlength="60"><button id="del">Delete deck</button></div>
 <div class="stats"><div><span class="num" id="avg">0</span>average cost</div><div><span class="num" id="avgUnit">0</span>units</div><div><span class="num" id="avgSpell">0</span>spells</div><div><span class="num" id="total">0</span>cards</div></div>
 <div id="chart" role="list" aria-label="Cards per cost"></div>
+<div id="runes">
+<h2>Runes: <span id="runeTotal">0</span> of 12</h2>
+<div class="rune"><span class="dot" id="runeDot0"></span><select id="runeColor0" aria-label="First rune color"></select><input id="runeCount0" type="number" min="0" max="12" step="1" inputmode="numeric" aria-label="Number of first color runes"></div>
+<div class="rune"><span class="dot" id="runeDot1"></span><select id="runeColor1" aria-label="Second rune color"></select><input id="runeCount1" type="number" min="0" max="12" step="1" inputmode="numeric" aria-label="Number of second color runes"></div>
+</div>
 </section>
 <section><h2>Cards in this deck</h2><div class="row"><select id="from" aria-label="Add a card from your collection"></select></div><ul id="list"></ul></section>
 </div>
@@ -57,6 +62,7 @@
 <script src="storage.js"></script>
 <script src="cards.js"></script>
 <script src="view-deck.js"></script>
+<script src="runes.js"></script>
 <script src="view-collection.js"></script>
 <script src="events.js"></script>
 <script src="start.js"></script>
