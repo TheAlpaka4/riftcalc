@@ -39,3 +39,7 @@ button:disabled{opacity:.4;cursor:default}
 
 /* Cards per type */
 #typeCounts{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:.4rem;font-weight:700}
+
+/* Rune cost dots on the cost circle */
+li .cost{position:relative;width:2.5rem;height:2.5rem;margin:.2rem}
+.cost i{position:absolute;left:50%;top:50%;width:.6rem;height:.6rem;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--panel);transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-1.15rem)}

@@ -12,6 +12,20 @@ function move(c,deckId,n){
 function button(text,label,fn,off){
   const b=el("button",text);b.type="button";b.setAttribute("aria-label",label);b.disabled=!!off;b.onclick=fn;return b;
 }
+// The cost circle, with one dot on its rim per rune cost.
+function costCircle(c){
+  const circle=el("span",c.cost,"cost");
+  const step=Math.min(40,360/c.rune); // degrees between dots, centered at the top
+  for(let i=0;i<c.rune;i++){
+    const dot=el("i");
+    const color=c.colors[i%c.colors.length]; // dual-color cards alternate
+    dot.style.setProperty("--c",C[color]||C.Colorless);
+    dot.style.setProperty("--angle",(i-(c.rune-1)/2)*step+"deg");
+    circle.append(dot);
+  }
+  return circle;
+}
+
 function row(c,title,note){
   const li=el("li"),info=el("div",undefined,"info"),sm=el("small");
   for(const color of c.colors){const s=el("span",undefined,"dot");s.style.setProperty("--c",C[color]||C.Colorless);sm.append(s,color)}
@@ -26,7 +40,7 @@ function row(c,title,note){
   }
   info.append(heading,sm);
   if(note)info.append(el("small",note));
-  li.append(el("span",c.cost,"cost"),info);
+  li.append(costCircle(c),info);
   return li;
 }
 function average(list,id){
