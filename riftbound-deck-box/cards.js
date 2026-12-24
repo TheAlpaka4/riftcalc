@@ -1,4 +1,7 @@
 /* Moving copies, card rows and averages */
+// Champion cards have a part in brackets, like "Master Yi (Honed)".
+const isChampion=c=>/\(.+\)/.test(c.name);
+
 function move(c,deckId,n){
   if(n>0&&free(c)<n)return;
   c.in[deckId]=(c.in[deckId]||0)+n;
@@ -13,7 +16,15 @@ function row(c,title,note){
   const li=el("li"),info=el("div",undefined,"info"),sm=el("small");
   for(const color of c.colors){const s=el("span",undefined,"dot");s.style.setProperty("--c",C[color]||C.Colorless);sm.append(s,color)}
   sm.append(", "+c.type+", rune cost "+c.rune);
-  info.append(el("div",title),sm);
+  const heading=el("div",title);
+  if(isChampion(c)){
+    const icon=el("span","♛","champion");
+    icon.title="Champion";
+    icon.setAttribute("role","img");
+    icon.setAttribute("aria-label","Champion");
+    heading.append(icon);
+  }
+  info.append(heading,sm);
   if(note)info.append(el("small",note));
   li.append(el("span",c.cost,"cost"),info);
   return li;

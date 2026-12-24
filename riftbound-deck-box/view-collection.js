@@ -6,7 +6,8 @@ function matchesFilters(c){
   return c.name.toLowerCase().includes(text)
     &&(!color||c.colors.includes(color))
     &&(!type||c.type===type)
-    &&(!$("fFree").checked||free(c)>0);
+    &&(!$("fFree").checked||free(c)>0)
+    &&(!$("fChamp").checked||isChampion(c));
 }
 
 function renderCollection(){

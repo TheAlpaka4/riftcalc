@@ -1,5 +1,5 @@
 /* What buttons and forms do */
-["search","fColor","fType","fFree"].forEach(id=>$(id).oninput=renderCollection);
+["search","fColor","fType","fFree","fChamp"].forEach(id=>$(id).oninput=renderCollection);
 
 function disarm(){armed=false;$("del").textContent="Delete deck"}
 $("tabDecks").onclick=()=>{tab="decks";render()};
