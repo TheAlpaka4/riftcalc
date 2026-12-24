@@ -1,6 +1,6 @@
 /* Moving copies, card rows and averages */
-// Champion cards have a part in brackets, like "Master Yi (Honed)".
-const isChampion=c=>/\(.+\)/.test(c.name);
+// Champions are ticked in the form or have a part in brackets, like "Master Yi (Honed)".
+const isChampion=c=>c.champion||/\(.+\)/.test(c.name);
 
 function move(c,deckId,n){
   if(n>0&&free(c)<n)return;

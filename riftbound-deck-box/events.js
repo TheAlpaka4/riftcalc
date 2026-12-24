@@ -33,6 +33,7 @@ $("add").onsubmit=e=>{
     c={id:uid(),name,type:$("type").value,cost:+$("cost").value,rune:+$("rune").value,colors:colors.length?colors:["Colorless"],qty:0,in:{}};
     cards.push(c);
   }
+  if($("champ").checked)c.champion=true;
   c.qty+=n;
   if(tab==="decks")c.in[current]=(c.in[current]||0)+n;
   e.target.reset();saveCard(c);render();$("name").focus();
