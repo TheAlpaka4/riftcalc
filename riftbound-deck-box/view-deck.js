@@ -33,6 +33,11 @@ function renderColorStats(list,id){
 function renderDeck(d){
   if(document.activeElement!==$("rename"))$("rename").value=d.name;
   const list=cards.filter(c=>c.in[d.id]).sort(byCost);
+  $("typeCounts").replaceChildren(...["Unit","Spell","Gear","Other"].map(type=>{
+    const n=list.filter(c=>c.type===type).reduce((s,c)=>s+c.in[d.id],0);
+    const label={Unit:"Units",Spell:"Spells",Gear:"Gear",Other:"Other"}[type];
+    return el("span",label+": "+n);
+  }));
   renderColorStats(list,d.id);
   renderChart(list,d.id);
   renderRunes(d);

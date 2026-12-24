@@ -36,3 +36,6 @@ button:disabled{opacity:.4;cursor:default}
 
 /* Champion icon */
 .champion{color:var(--accent);margin-left:.4rem;font-size:1.15rem}
+
+/* Cards per type */
+#typeCounts{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:.4rem;font-weight:700}
