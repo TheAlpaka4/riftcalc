@@ -10,10 +10,39 @@ function matchesFilters(c){
     &&(!$("fChamp").checked||isChampion(c));
 }
 
+// Buttons to change how many copies you own, or delete the card.
+function ownButtons(c){
+  return [
+    button("−","Own one less "+c.name,()=>{c.qty--;saveCard(c);render()},free(c)<1||c.qty<2),
+    button("+","Own one more "+c.name,()=>{c.qty++;saveCard(c);render()}),
+    button("Delete","Delete "+c.name,e=>{
+      const b=e.target;
+      if(b.textContent!=="Tap again"){b.textContent="Tap again";return}
+      cards=cards.filter(x=>x!==c);save(c.id,null);render();
+    })];
+}
+
+function battlefieldRow(c){
+  const li=el("li"),info=el("div",undefined,"info");
+  info.append(el("div",c.qty+" × "+c.name),el("p",c.description||"No description.","description"));
+  li.append(info,...ownButtons(c));
+  return li;
+}
+
+// The add form asks battlefields for a description instead of costs and colors.
+function toggleFields(){
+  const inDecks=tab==="decks",option=[...$("type").options].find(o=>o.value==="Battlefield");
+  option.disabled=option.hidden=inDecks;
+  if(inDecks&&$("type").value==="Battlefield")$("type").value="Unit";
+  const field=$("type").value==="Battlefield";
+  $("descBox").hidden=!field;
+  for(const e of [$("cost").parentElement,$("rune").parentElement,$("colors"),$("champ").closest("p")])e.hidden=field;
+}
+
 function renderCollection(){
   let group="";
   const out=[];
-  for(const c of cards.filter(matchesFilters).sort((a,b)=>colorKey(a).localeCompare(colorKey(b))||byCost(a,b))){
+  for(const c of cards.filter(c=>!isField(c)&&matchesFilters(c)).sort((a,b)=>colorKey(a).localeCompare(colorKey(b))||byCost(a,b))){
     const g=c.colors.join(" and ");
     if(g!==group){group=g;out.push(el("li",g,"group"))}
     const where=decks.filter(d=>c.in[d.id]).map(d=>d.name+" ×"+c.in[d.id]).join(", ");
@@ -29,15 +58,11 @@ function renderCollection(){
     to.disabled=free(c)<1||!decks.length;
     to.onchange=()=>{if(to.value)move(c,to.value,1)};
     li.append(type,to,
-      button("−","Own one less "+c.name,()=>{c.qty--;saveCard(c);render()},free(c)<1||c.qty<2),
-      button("+","Own one more "+c.name,()=>{c.qty++;saveCard(c);render()}),
-      button("Delete","Delete "+c.name,e=>{
-        const b=e.target;
-        if(b.textContent!=="Tap again"){b.textContent="Tap again";return}
-        cards=cards.filter(x=>x!==c);save(c.id,null);render();
-      }));
+      ...ownButtons(c));
     out.push(li);
   }
+  const fields=cards.filter(c=>isField(c)&&matchesFilters(c)).sort((a,b)=>a.name.localeCompare(b.name));
+  if(fields.length)out.push(el("li","Battlefields","group"),...fields.map(battlefieldRow));
   $("coll").replaceChildren(...(out.length?out:[el("li",cards.length?"No cards match these filters.":"Your collection is empty. Add a card above.")]));
 }
 
@@ -57,4 +82,5 @@ function render(){
   $("addTitle").textContent=inDecks?"Add new copies to this deck":"Add to your collection";
   if(d)renderDeck(d);
   renderCollection();
+  toggleFields();
 }

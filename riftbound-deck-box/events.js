@@ -1,4 +1,5 @@
 /* What buttons and forms do */
+$("type").onchange=toggleFields;
 ["search","fColor","fType","fFree","fChamp"].forEach(id=>$(id).oninput=renderCollection);
 
 function disarm(){armed=false;$("del").textContent="Delete deck"}
@@ -27,14 +28,17 @@ $("add").onsubmit=e=>{
   e.preventDefault();
   const name=$("name").value.trim(),n=+$("qty").value;
   if(!name)return;
-  let c=findName(name);
+  const field=$("type").value==="Battlefield";
+  let c=cards.find(x=>isField(x)===field&&x.name.toLowerCase()===name.toLowerCase());
   if(!c){
     const colors=[...$("colors").querySelectorAll(":checked")].map(i=>i.value);
     c={id:uid(),name,type:$("type").value,cost:+$("cost").value,rune:+$("rune").value,colors:colors.length?colors:["Colorless"],qty:0,in:{}};
+    if(field)Object.assign(c,{cost:0,rune:0,colors:[]});
     cards.push(c);
   }
-  if($("champ").checked)c.champion=true;
+  if(field)c.description=$("desc").value.trim()||c.description||"";
+  else if($("champ").checked)c.champion=true;
   c.qty+=n;
-  if(tab==="decks")c.in[current]=(c.in[current]||0)+n;
+  if(tab==="decks"&&!field)c.in[current]=(c.in[current]||0)+n;
   e.target.reset();saveCard(c);render();$("name").focus();
 };

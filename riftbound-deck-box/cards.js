@@ -1,6 +1,9 @@
 /* Moving copies, card rows and averages */
 // Champions are ticked in the form or have a part in brackets, like "Master Yi (Honed)".
-const isChampion=c=>c.champion||/\(.+\)/.test(c.name);
+const isChampion=c=>!isField(c)&&(c.champion||/\(.+\)/.test(c.name));
+
+// Battlefields live in the collection only and never go into a deck.
+const isField=c=>c.type==="Battlefield";
 
 function move(c,deckId,n){
   if(n>0&&free(c)<n)return;

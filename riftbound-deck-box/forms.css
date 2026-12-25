@@ -13,3 +13,5 @@ legend{font-size:.85rem;color:var(--mute);margin-bottom:.3rem}
 .chip:has(:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .chip input{width:auto;margin:0;accent-color:var(--c)}
 .dot{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);display:inline-block}
+textarea{display:block;width:100%;margin-top:.2rem;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.55rem .7rem;resize:vertical}
+.description{margin:.3rem 0 0;color:var(--mute);font-size:.9rem;white-space:pre-line}

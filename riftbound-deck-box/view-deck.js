@@ -45,7 +45,7 @@ function renderDeck(d){
   $("avg").textContent=average(list,d.id);
   $("avgUnit").textContent=average(list.filter(c=>c.type==="Unit"),d.id);
   $("avgSpell").textContent=average(list.filter(c=>c.type==="Spell"),d.id);
-  const spare=cards.filter(c=>free(c)>0).sort(byCost);
+  const spare=cards.filter(c=>!isField(c)&&free(c)>0).sort(byCost);
   $("from").replaceChildren(new Option(spare.length?"Add a card from your collection…":"No free cards in your collection",""),
     ...spare.map(c=>new Option(`${c.name} (cost ${c.cost}, ${free(c)} free)`,c.id)));
   const rows=list.map(c=>{
