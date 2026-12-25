@@ -63,6 +63,11 @@ function renderCollection(){
   }
   const fields=cards.filter(c=>isField(c)&&matchesFilters(c)).sort((a,b)=>a.name.localeCompare(b.name));
   if(fields.length)out.push(el("li","Battlefields","group"),...fields.map(battlefieldRow));
+  // These count the whole collection, whatever the filters show.
+  $("collTotal").textContent=cards.reduce((s,c)=>s+c.qty,0);
+  $("collFree").textContent=cards.filter(c=>!isField(c)).reduce((s,c)=>s+free(c),0);
+  $("collUnique").textContent=cards.length;
+  $("collFields").textContent=cards.filter(isField).reduce((s,c)=>s+c.qty,0);
   $("coll").replaceChildren(...(out.length?out:[el("li",cards.length?"No cards match these filters.":"Your collection is empty. Add a card above.")]));
 }
 
