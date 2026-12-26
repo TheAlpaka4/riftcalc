@@ -6,7 +6,7 @@
   #decksView,#deck{display:contents}
   nav{grid-column:1/-1;grid-row:1;width:21rem}
   #decksView>section{grid-column:1;grid-row:2}
-  #addBox{grid-column:1;grid-row:3/span 2}
+  #addBox{grid-column:1;grid-row:3/span 2;position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow-y:auto}
   #deck>section:first-child{grid-column:2;grid-row:2;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
   #deck>section:last-child{grid-column:2;grid-row:3/span 2}
   #collView{grid-column:2;grid-row:2/span 3}
