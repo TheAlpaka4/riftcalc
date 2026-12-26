@@ -43,7 +43,10 @@ function row(c,title,note){
   }
   info.append(heading,sm);
   if(note)info.append(el("small",note));
-  li.append(costCircle(c),info);
+  if(c.description)info.append(el("p",c.description,"description short"));
+  li.append(costCircle(c));
+  if(c.image)li.append(thumbnail(c));
+  li.append(info);
   return li;
 }
 function average(list,id){

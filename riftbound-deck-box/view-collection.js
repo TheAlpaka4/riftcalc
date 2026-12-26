@@ -25,6 +25,7 @@ function ownButtons(c){
 function battlefieldRow(c){
   const li=el("li"),info=el("div",undefined,"info");
   info.append(el("div",c.qty+" × "+c.name),el("p",c.description||"No description.","description"));
+  if(c.image)li.append(thumbnail(c));
   li.append(info,...ownButtons(c));
   return li;
 }

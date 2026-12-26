@@ -14,6 +14,7 @@
 <main>
 <h1>Riftbound Deck Box</h1>
 <p id="status" role="status">Loading your decks…</p>
+<p id="dbStatus" role="status"></p>
 <div id="app" hidden>
 <nav class="row"><button id="tabDecks">Decks</button><button id="tabColl">Collection</button></nav>
 <div id="decksView">
@@ -64,9 +65,11 @@
 </div><ul id="coll"></ul></section>
 </div>
 </main>
+<dialog id="viewer"><form method="dialog"><img id="bigImage" alt=""><p id="bigText" class="description"></p><button>Close</button></form></dialog>
 <script src="config.js"></script>
 <script src="storage.js"></script>
 <script src="cards.js"></script>
+<script src="carddata.js"></script>
 <script src="view-deck.js"></script>
 <script src="runes.js"></script>
 <script src="view-collection.js"></script>

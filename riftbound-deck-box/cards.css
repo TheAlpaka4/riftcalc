@@ -43,3 +43,12 @@ button:disabled{opacity:.4;cursor:default}
 /* Rune cost dots on the cost circle */
 li .cost{position:relative;width:2.5rem;height:2.5rem;margin:.2rem}
 .cost i{position:absolute;left:50%;top:50%;width:.6rem;height:.6rem;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--panel);transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-1.15rem)}
+
+/* Card pictures */
+li button.thumb{padding:0;border:0;background:none;flex:none}
+.thumb img{display:block;width:4rem;max-height:5.6rem;object-fit:contain;border-radius:4px}
+.description.short{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#dbStatus{color:var(--mute);font-size:.85rem}
+#viewer{max-width:min(28rem,92vw);border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+#viewer img{display:block;max-width:100%;max-height:70vh;margin:0 auto .6rem}
+#viewer::backdrop{background:#000a}

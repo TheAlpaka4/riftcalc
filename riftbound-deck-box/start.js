@@ -30,6 +30,7 @@ async function loadFile(){
     if(r.ok){const saved=await r.json();decks=saved.decks;cards=saved.cards}
     else if(r.status!==404)throw new Error();
     ready("Decks are saved in data.json.");
+    fillFromDatabase();
   }catch(e){$("status").textContent="Couldn’t read data.json. Check the file, then reload."}
 }
 function local(){

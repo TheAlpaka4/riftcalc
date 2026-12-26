@@ -41,4 +41,5 @@ $("add").onsubmit=e=>{
   c.qty+=n;
   if(tab==="decks"&&!field)c.in[current]=(c.in[current]||0)+n;
   e.target.reset();saveCard(c);render();$("name").focus();
+  fillFromDatabase();
 };

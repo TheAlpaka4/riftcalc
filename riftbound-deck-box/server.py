@@ -1,5 +1,6 @@
 """Start the deck builder and save its data to data.json in this folder."""
 import json, os, shutil, threading, time, webbrowser
+from urllib.request import Request, urlopen
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -7,6 +8,44 @@ FOLDER = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(FOLDER, "data.json")
 PORT = 8765
 HOSTS = {f"localhost:{PORT}", f"127.0.0.1:{PORT}"}
+
+
+CARDDB = os.path.join(FOLDER, "carddb.json")
+API = "https://api.riftcodex.com/cards?size=100&page="
+
+
+def download_cards():
+    """Fetch names, pictures and card text from Riftcodex (an unofficial fan API)."""
+    found, page, pages = [], 1, 1
+    while page <= pages:
+        request = Request(API + str(page), headers={"User-Agent": "DeckBox/1.0"})
+        with urlopen(request, timeout=20) as response:
+            result = json.load(response)
+        found += result["items"]
+        pages = result.get("pages") or (page + 1 if len(result["items"]) == 100 else page)
+        page += 1
+    # Regular printings first, so they win over alternate art.
+    def special(card):
+        meta = card.get("metadata") or {}
+        return any(meta.get(k) for k in ("alternate_art", "overnumbered", "signature"))
+    return [{"name": c["name"],
+             "image": (c.get("media") or {}).get("image_url", ""),
+             "text": (c.get("text") or {}).get("plain", "")}
+            for c in sorted(found, key=special)]
+
+
+def card_database():
+    """The saved copy, refreshed once a day. An old copy is kept if the download fails."""
+    fresh = os.path.exists(CARDDB) and time.time() - os.path.getmtime(CARDDB) < 86400
+    if not fresh:
+        try:
+            cards = download_cards()
+            with open(CARDDB, "w", encoding="utf-8") as f:
+                json.dump(cards, f)
+        except Exception as error:
+            print("Card database download failed:", error)
+    with open(CARDDB, "rb") as f:
+        return f.read()
 
 
 # Each open Deck Box tab keeps one connection to /alive.
@@ -25,6 +64,16 @@ class Handler(SimpleHTTPRequestHandler):
         pass
 
     def do_GET(self):
+        if self.path == "/carddb":
+            try:
+                body = card_database()
+            except OSError:
+                return self.send_error(502)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            return self.wfile.write(body)
         if self.path != "/alive":
             return super().do_GET()
         global tabs, last_seen
