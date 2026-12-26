@@ -12,10 +12,11 @@ $("newDeck").onsubmit=e=>{
   const name=$("newName").value.trim();if(!name)return;
   const d={id:uid(),name,created:Date.now()};
   decks.push(d);current=d.id;$("newName").value="";disarm();saveDeck(d);render();
+  fillFromDatabase();
 };
 $("rename").onchange=e=>{
   const d=decks.find(x=>x.id===current),v=e.target.value.trim();
-  if(d&&v){d.name=v;saveDeck(d)}
+  if(d&&v){d.name=v;saveDeck(d);fillFromDatabase()}
   e.target.value=d.name;render();
 };
 $("del").onclick=()=>{

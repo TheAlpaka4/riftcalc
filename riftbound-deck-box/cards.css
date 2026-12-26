@@ -52,3 +52,17 @@ li button.thumb{padding:0;border:0;background:none;flex:none}
 #viewer{max-width:min(28rem,92vw);border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
 #viewer img{display:block;max-width:100%;max-height:70vh;margin:0 auto .6rem}
 #viewer::backdrop{background:#000a}
+
+/* Legend */
+.legend{align-items:center;margin-bottom:.6rem}
+.legend strong{flex:1}
+
+/* Gallery view */
+.caption{display:none}
+.gallery #app ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.6rem}
+.gallery li.group{grid-column:1/-1}
+.gallery li.pictured{flex-wrap:wrap;justify-content:center;align-content:flex-start}
+.gallery li.pictured .info,.gallery li.pictured .cost{display:none}
+.gallery li.pictured .caption{display:block;width:100%;text-align:center;font-weight:700}
+.gallery li.pictured button.thumb{flex:0 0 100%}
+.gallery li.pictured .thumb img{width:100%;max-height:none}

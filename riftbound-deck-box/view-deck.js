@@ -41,6 +41,7 @@ function renderDeck(d){
   renderColorStats(list,d.id);
   renderChart(list,d.id);
   renderRunes(d);
+  renderLegend(d);
   $("total").textContent=list.reduce((s,c)=>s+c.in[d.id],0);
   $("avg").textContent=average(list,d.id);
   $("avgUnit").textContent=average(list.filter(c=>c.type==="Unit"),d.id);

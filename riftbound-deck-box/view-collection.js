@@ -3,7 +3,7 @@ $("fColor").append(...Object.keys(C).map(name=>new Option(name)));
 
 function matchesFilters(c){
   const text=$("search").value.trim().toLowerCase(),color=$("fColor").value,type=$("fType").value;
-  return c.name.toLowerCase().includes(text)
+  return (c.name+" "+(c.description||"")).toLowerCase().includes(text)
     &&(!color||c.colors.includes(color))
     &&(!type||c.type===type)
     &&(!$("fFree").checked||free(c)>0)
@@ -25,7 +25,7 @@ function ownButtons(c){
 function battlefieldRow(c){
   const li=el("li"),info=el("div",undefined,"info");
   info.append(el("div",c.qty+" × "+c.name),el("p",c.description||"No description.","description"));
-  if(c.image)li.append(thumbnail(c));
+  if(c.image){li.className="pictured";li.append(el("span",c.qty+" × "+c.name,"caption"),thumbnail(c))}
   li.append(info,...ownButtons(c));
   return li;
 }

@@ -7,8 +7,9 @@ const nameKey=n=>n.replace(/\((alternate art|overnumbered|signature)\)/i,"").toL
 async function loadDatabase(){
   const r=await fetch("carddb");
   if(!r.ok)throw new Error();
-  const map=new Map();
-  for(const entry of await r.json())if(!map.has(nameKey(entry.name)))map.set(nameKey(entry.name),entry);
+  const map=new Map(),list=await r.json(),seen=new Set();
+  legends=list.filter(x=>x.type==="Legend"&&!seen.has(nameKey(x.name))&&seen.add(nameKey(x.name)));
+  for(const entry of list)if(!map.has(nameKey(entry.name)))map.set(nameKey(entry.name),entry);
   return map;
 }
 
@@ -29,7 +30,9 @@ async function fillFromDatabase(){
       c.description=c.description||hit.text;
       changed=true;
     }
-    if(changed){saveFile();render()}
+    autoLegends();
+    if(changed)saveFile();
+    render();
     note.textContent=missing.length?"Not found in the card database: "+missing.join("; "):"";
   }catch(e){
     database=null;

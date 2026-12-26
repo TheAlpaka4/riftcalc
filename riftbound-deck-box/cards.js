@@ -45,7 +45,7 @@ function row(c,title,note){
   if(note)info.append(el("small",note));
   if(c.description)info.append(el("p",c.description,"description short"));
   li.append(costCircle(c));
-  if(c.image)li.append(thumbnail(c));
+  if(c.image){li.className="pictured";li.append(el("span",title,"caption"),thumbnail(c))}
   li.append(info);
   return li;
 }
