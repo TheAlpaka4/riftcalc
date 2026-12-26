@@ -10,7 +10,7 @@ PORT = 8765
 HOSTS = {f"localhost:{PORT}", f"127.0.0.1:{PORT}"}
 
 
-CARDDB = os.path.join(FOLDER, "carddb2.json")
+CARDDB = os.path.join(FOLDER, "carddb3.json")
 API = "https://api.riftcodex.com/cards?size=100&page="
 
 
@@ -31,6 +31,7 @@ def download_cards():
     return [{"name": c["name"],
              "type": (c.get("classification") or {}).get("type", ""),
              "tags": c.get("tags") or [],
+             "domains": (c.get("classification") or {}).get("domain") or [],
              "image": (c.get("media") or {}).get("image_url", ""),
              "text": (c.get("text") or {}).get("plain", "")}
             for c in sorted(found, key=special)]

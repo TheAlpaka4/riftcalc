@@ -66,3 +66,11 @@ li button.thumb{padding:0;border:0;background:none;flex:none}
 .gallery li.pictured .caption{display:block;width:100%;text-align:center;font-weight:700}
 .gallery li.pictured button.thumb{flex:0 0 100%}
 .gallery li.pictured .thumb img{width:100%;max-height:none}
+
+/* Deck overview and color warning */
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.8rem}
+.tile{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.7rem}
+.tile img{width:100%;border-radius:6px}
+.noPicture{display:grid;place-items:center;width:100%;aspect-ratio:5/7;border:1px dashed var(--line);border-radius:6px;color:var(--mute)}
+.tileRunes{display:flex;align-items:center;gap:.3rem}
+#colorWarning{border:2px solid var(--accent);border-radius:6px;padding:.5rem .7rem}

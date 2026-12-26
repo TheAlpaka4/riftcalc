@@ -40,12 +40,19 @@ function toggleFields(){
   for(const e of [$("cost").parentElement,$("rune").parentElement,$("colors"),$("champ").closest("p")])e.hidden=field;
 }
 
+const SORTS={
+  color:(a,b)=>colorKey(a).localeCompare(colorKey(b))||byCost(a,b),
+  name:(a,b)=>a.name.localeCompare(b.name),
+  cost:byCost,
+  copies:(a,b)=>b.qty-a.qty||a.name.localeCompare(b.name)
+};
+
 function renderCollection(){
   let group="";
   const out=[];
-  for(const c of cards.filter(c=>!isField(c)&&matchesFilters(c)).sort((a,b)=>colorKey(a).localeCompare(colorKey(b))||byCost(a,b))){
-    const g=c.colors.join(" and ");
-    if(g!==group){group=g;out.push(el("li",g,"group"))}
+  for(const c of cards.filter(c=>!isField(c)&&matchesFilters(c)).sort(SORTS[$("sort").value]||SORTS.color)){
+    const g=(SORTS[$("sort").value]||SORTS.color)===SORTS.color?c.colors.join(" and "):"";
+    if(g&&g!==group){group=g;out.push(el("li",g,"group"))}
     const where=decks.filter(d=>c.in[d.id]).map(d=>d.name+" ×"+c.in[d.id]).join(", ");
     const li=row(c,c.qty+" × "+c.name,(where?"In: "+where+". ":"Not in a deck. ")+free(c)+" free.");
     const type=el("select");
@@ -80,13 +87,16 @@ function render(){
   $("pick").hidden=!decks.length;
   const d=decks.find(x=>x.id===current),inDecks=tab==="decks";
   $("tabDecks").setAttribute("aria-pressed",inDecks);
-  $("tabColl").setAttribute("aria-pressed",!inDecks);
+  $("tabColl").setAttribute("aria-pressed",tab==="coll");
+  $("tabHome").setAttribute("aria-pressed",tab==="home");
+  $("homeView").hidden=tab!=="home";
   $("decksView").hidden=!inDecks;
-  $("collView").hidden=inDecks;
+  $("collView").hidden=tab!=="coll";
   $("deck").hidden=!d;
-  $("addBox").hidden=inDecks&&!d;
+  $("addBox").hidden=tab==="home"||(inDecks&&!d);
   $("addTitle").textContent=inDecks?"Add new copies to this deck":"Add to your collection";
   if(d)renderDeck(d);
   renderCollection();
   toggleFields();
+  renderHome();
 }

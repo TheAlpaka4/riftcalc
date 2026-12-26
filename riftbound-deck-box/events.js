@@ -1,6 +1,6 @@
 /* What buttons and forms do */
 $("type").onchange=toggleFields;
-["search","fColor","fType","fFree","fChamp"].forEach(id=>$(id).oninput=renderCollection);
+["sort","search","fColor","fType","fFree","fChamp"].forEach(id=>$(id).oninput=renderCollection);
 
 function disarm(){armed=false;$("del").textContent="Delete deck"}
 $("tabDecks").onclick=()=>{tab="decks";render()};

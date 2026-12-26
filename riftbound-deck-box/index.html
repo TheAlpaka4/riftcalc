@@ -16,7 +16,8 @@
 <p id="status" role="status">Loading your decks…</p>
 <p id="dbStatus" role="status"></p>
 <div id="app" hidden>
-<nav class="row"><button id="tabDecks">Decks</button><button id="tabColl">Collection</button><button id="gallery">Gallery view</button></nav>
+<nav class="row"><button id="tabHome">Overview</button><button id="tabDecks">Decks</button><button id="tabColl">Collection</button><button id="gallery">Gallery view</button></nav>
+<section id="homeView"><h2>Your decks</h2><div id="tiles"></div></section>
 <div id="decksView">
 <section>
 <form id="newDeck" class="row"><input id="newName" placeholder="New deck name" aria-label="New deck name" required maxlength="60"><button class="main">Create deck</button></form>
@@ -27,6 +28,7 @@
 <div class="row legend"><span id="legendPicture"></span><strong id="legendName"></strong><select id="legend" aria-label="Legend of this deck"></select></div>
 <div class="row"><input id="rename" aria-label="Deck name" maxlength="60"><button id="del">Delete deck</button></div>
 <div class="stats"><div><span class="num" id="avg">0</span>average cost</div><div><span class="num" id="avgUnit">0</span>unit average</div><div><span class="num" id="avgSpell">0</span>spell average</div><div><span class="num" id="total">0</span>cards</div></div>
+<p id="colorWarning" role="alert"></p>
 <div id="typeCounts"></div>
 <div id="colorStats"></div>
 <div id="chart" role="list" aria-label="Cards per cost"></div>
@@ -61,6 +63,7 @@
 <input id="search" type="search" placeholder="Search name or card text" aria-label="Search name or card text">
 <select id="fColor" aria-label="Filter by color"><option value="">All colors</option></select>
 <select id="fType" aria-label="Filter by type"><option value="">All types</option><option>Unit</option><option>Spell</option><option>Gear</option><option>Other</option><option>Battlefield</option></select>
+<select id="sort" aria-label="Sort by"><option value="color">Sort by color</option><option value="name">Sort by name</option><option value="cost">Sort by cost</option><option value="copies">Sort by copies</option></select>
 <label class="chip"><input id="fFree" type="checkbox">Has free copies</label>
 <label class="chip"><input id="fChamp" type="checkbox">♛ Champions only</label>
 </div><ul id="coll"></ul></section>
@@ -73,6 +76,7 @@
 <script src="carddata.js"></script>
 <script src="legends.js"></script>
 <script src="gallery.js"></script>
+<script src="overview.js"></script>
 <script src="view-deck.js"></script>
 <script src="runes.js"></script>
 <script src="view-collection.js"></script>

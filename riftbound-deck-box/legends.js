@@ -16,12 +16,42 @@ function legendFor(deckName){
   return best;
 }
 
+const legendOf=d=>legends.find(x=>x.name===d.legend);
+const legendColors=l=>(l?.domains||[]).filter(n=>C[n]&&n!=="Colorless");
+
+// Sets the rune colors once per legend, so later changes by hand are kept.
+function applyRuneColors(d){
+  const colors=legendColors(legendOf(d));
+  if(colors.length!==2||d.runeLegend===d.legend)return false;
+  const old=runesOf(d);
+  // A color that stays keeps its count; a new one takes over the other count.
+  const kept=colors.map(color=>old.findIndex(r=>r.color===color));
+  d.runes=colors.map((color,i)=>{
+    let from=kept[i];
+    if(from<0)from=kept[1-i]<0?i:1-kept[1-i];
+    return {color,count:old[from].count};
+  });
+  d.runeLegend=d.legend;
+  return true;
+}
+
+// Warns about cards that use a color the legend doesn't have.
+function renderColorWarning(d){
+  const colors=legendColors(legendOf(d));
+  const wrong=colors.length?cards.filter(c=>c.in[d.id]&&c.colors.some(x=>x!=="Colorless"&&!colors.includes(x))):[];
+  $("colorWarning").hidden=!wrong.length;
+  $("colorWarning").textContent="⚠ Not in your legend’s colors ("+colors.join(" and ")+"): "+wrong.map(c=>c.name).join(", ");
+}
+
 // Updates every deck whose legend wasn't chosen by hand.
 function autoLegends(){
   for(const d of decks){
-    if(d.legendManual)continue;
-    const name=legendFor(d.name)?.name||"";
-    if((d.legend||"")!==name){d.legend=name;saveDeck(d)}
+    let changed=false;
+    if(!d.legendManual){
+      const name=legendFor(d.name)?.name||"";
+      if((d.legend||"")!==name){d.legend=name;changed=true}
+    }
+    if(applyRuneColors(d)||changed)saveDeck(d);
   }
 }
 
@@ -47,5 +77,6 @@ $("legend").onchange=e=>{
   if(!d)return;
   d.legendManual=e.target.value!=="auto";
   d.legend=d.legendManual?e.target.value:legendFor(d.name)?.name||"";
+  applyRuneColors(d);
   saveDeck(d);render();
 };

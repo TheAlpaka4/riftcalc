@@ -2,7 +2,7 @@
 const C={Fury:"#d9423a",Calm:"#2f9e62",Mind:"#2f7fd0",Body:"#e8812b",Chaos:"#8b52c7",Order:"#d8b21f",Colorless:"#8a93a5"};
 // Cards: {id,name,type,cost,rune,colors,qty (owned),in:{deckId:copies}}
 const $=id=>document.getElementById(id);
-let decks=[],cards=[],current="",armed=false,tab="decks",col=null,queue=Promise.resolve(),pending=0;
+let decks=[],cards=[],current="",armed=false,tab="home",col=null,queue=Promise.resolve(),pending=0;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 

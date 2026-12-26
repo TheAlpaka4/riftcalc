@@ -1,7 +1,7 @@
 /* Wide-screen layout */
 /* Desktop layout */
 @media (min-width:60rem){
-  main{max-width:84rem;padding:1.5rem 2rem}
+  main{max-width:95vw;padding:1.5rem 2rem}
   #app{display:grid;grid-template-columns:21rem minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:1.25rem;align-items:start}
   #decksView,#deck{display:contents}
   nav{grid-column:1/-1;grid-row:1;width:21rem}
@@ -13,4 +13,7 @@
   ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.6rem;margin-top:.8rem;align-items:stretch}
   li{border:1px solid var(--line);border-radius:8px;padding:.7rem;align-content:center}
   li.group{grid-column:1/-1;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:.6rem 0 .2rem}
+}
+@media (min-width:60rem){
+  #homeView{grid-column:1/-1;grid-row:2}
 }
