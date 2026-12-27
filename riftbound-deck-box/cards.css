@@ -90,3 +90,6 @@ li button.thumb{padding:0;border:0;background:none;flex:none}
 .handCard{display:flex;flex-direction:column;align-items:center;gap:.2rem;text-align:center}
 .handCard img{width:100%;border-radius:6px}
 .handCard[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent);opacity:.6}
+
+/* Color filter */
+#fColors{margin:.8rem 0 0}

@@ -68,12 +68,12 @@
 <div class="stats"><div><span class="num" id="collTotal">0</span>total cards</div><div><span class="num" id="collFree">0</span>free cards</div><div><span class="num" id="collUnique">0</span>unique cards</div><div><span class="num" id="collFields">0</span>battlefields</div></div>
 <div class="row filters">
 <input id="search" type="search" placeholder="Search name or card text" aria-label="Search name or card text">
-<select id="fColor" aria-label="Filter by color"><option value="">All colors</option></select>
 <select id="fType" aria-label="Filter by type"><option value="">All types</option><option>Unit</option><option>Spell</option><option>Gear</option><option>Other</option><option>Battlefield</option></select>
 <select id="sort" aria-label="Sort by"><option value="color">Sort by color</option><option value="name">Sort by name</option><option value="cost">Sort by cost</option><option value="copies">Sort by copies</option></select>
 <label class="chip"><input id="fFree" type="checkbox">Has free copies</label>
 <label class="chip"><input id="fChamp" type="checkbox">♛ Champions only</label>
-</div><ul id="coll"></ul></section>
+</div><fieldset id="fColors"><legend>Colors (none ticked shows all)</legend></fieldset>
+<ul id="coll"></ul></section>
 </div>
 </main>
 <dialog id="editor"><form id="editForm">

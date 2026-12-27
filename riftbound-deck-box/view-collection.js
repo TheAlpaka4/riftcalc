@@ -1,10 +1,14 @@
 /* The Collection tab and screen refresh */
-$("fColor").append(...Object.keys(C).map(name=>new Option(name)));
+for(const [name,value] of Object.entries(C)){
+  const label=el("label",undefined,"chip"),box=el("input");
+  box.type="checkbox";box.value=name;label.style.setProperty("--c",value);
+  label.append(box,el("span",undefined,"dot"),name);$("fColors").append(label);
+}
 
 function matchesFilters(c){
-  const text=$("search").value.trim().toLowerCase(),color=$("fColor").value,type=$("fType").value;
+  const text=$("search").value.trim().toLowerCase(),colors=[...$("fColors").querySelectorAll(":checked")].map(box=>box.value),type=$("fType").value;
   return (c.name+" "+(c.description||"")).toLowerCase().includes(text)
-    &&(!color||c.colors.includes(color))
+    &&(!colors.length||c.colors.some(x=>colors.includes(x)))
     &&(!type||c.type===type)
     &&(!$("fFree").checked||free(c)>0)
     &&(!$("fChamp").checked||isChampion(c));
