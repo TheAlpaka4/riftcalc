@@ -93,3 +93,9 @@ li button.thumb{padding:0;border:0;background:none;flex:none}
 
 /* Color filter */
 #fColors{margin:.8rem 0 0}
+
+/* Export box */
+#exportBox{width:min(34rem,92vw);border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:1.2rem}
+#exportBox::backdrop{background:#000a}
+#exportFields{margin-bottom:.8rem}
+#exportFields .chip{flex:none}
