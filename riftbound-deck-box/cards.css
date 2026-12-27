@@ -80,3 +80,13 @@ li button.thumb{padding:0;border:0;background:none;flex:none}
 #bList button.thumb{padding:0;border:0;background:none;width:100%}
 #bList .thumb img{width:100%;max-height:none;aspect-ratio:5/7}
 #bList .tile{text-align:center}
+
+/* Edit box and test hand */
+#editor,#handBox{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:1.2rem}
+#editor{width:min(30rem,92vw)}
+#handBox{width:min(60rem,95vw)}
+#editor::backdrop,#handBox::backdrop{background:#000a}
+#handCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.7rem;margin-bottom:1rem}
+.handCard{display:flex;flex-direction:column;align-items:center;gap:.2rem;text-align:center}
+.handCard img{width:100%;border-radius:6px}
+.handCard[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent);opacity:.6}

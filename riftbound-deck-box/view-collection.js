@@ -15,6 +15,7 @@ function ownButtons(c){
   return [
     button("−","Own one less "+c.name,()=>{c.qty--;saveCard(c);render()},free(c)<1||c.qty<2),
     button("+","Own one more "+c.name,()=>{c.qty++;saveCard(c);render()}),
+    button("Edit","Edit "+c.name,()=>editCard(c)),
     button("Delete","Delete "+c.name,e=>{
       const b=e.target;
       if(b.textContent!=="Tap again"){b.textContent="Tap again";return}

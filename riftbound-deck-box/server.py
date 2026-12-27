@@ -134,6 +134,11 @@ if __name__ == "__main__":
     except OSError:
         webbrowser.open(url)  # already running
         raise SystemExit
+    # Remove card lists left over from older versions of the app.
+    for old in ("carddb.json", "carddb2.json", "carddb3.json"):
+        path = os.path.join(FOLDER, old)
+        if os.path.exists(path):
+            os.remove(path)
     # Keep a copy of the data as it was before this session.
     if os.path.exists(DATA):
         shutil.copy(DATA, os.path.join(FOLDER, "data.backup.json"))
