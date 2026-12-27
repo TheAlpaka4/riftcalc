@@ -93,10 +93,13 @@ function render(){
   $("decksView").hidden=!inDecks;
   $("collView").hidden=tab!=="coll";
   $("deck").hidden=!d;
-  $("addBox").hidden=tab==="home"||(inDecks&&!d);
+  $("browseView").hidden=tab!=="browse";
+  $("tabBrowse").setAttribute("aria-pressed",tab==="browse");
+  $("addBox").hidden=tab==="home"||tab==="browse"||(inDecks&&!d);
   $("addTitle").textContent=inDecks?"Add new copies to this deck":"Add to your collection";
   if(d)renderDeck(d);
   renderCollection();
   toggleFields();
   renderHome();
+  renderBrowse();
 }

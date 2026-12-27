@@ -30,7 +30,7 @@ $("add").onsubmit=e=>{
   const name=$("name").value.trim(),n=+$("qty").value;
   if(!name)return;
   const field=$("type").value==="Battlefield";
-  let c=cards.find(x=>isField(x)===field&&x.name.toLowerCase()===name.toLowerCase());
+  let c=cards.find(x=>isField(x)===field&&nameKey(x.name)===nameKey(name));
   if(!c){
     const colors=[...$("colors").querySelectorAll(":checked")].map(i=>i.value);
     c={id:uid(),name,type:$("type").value,cost:+$("cost").value,rune:+$("rune").value,colors:colors.length?colors:["Colorless"],qty:0,in:{}};

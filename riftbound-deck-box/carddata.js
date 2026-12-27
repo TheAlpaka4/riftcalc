@@ -9,6 +9,9 @@ async function loadDatabase(){
   if(!r.ok)throw new Error();
   const map=new Map(),list=await r.json(),seen=new Set();
   legends=list.filter(x=>x.type==="Legend"&&!seen.has(nameKey(x.name))&&seen.add(nameKey(x.name)));
+  const names=new Set();
+  allCards=list.filter(x=>!["Legend","Rune"].includes(x.type)&&x.supertype!=="Token"&&!names.has(nameKey(x.name))&&names.add(nameKey(x.name)))
+    .sort((a,b)=>a.name.localeCompare(b.name));
   for(const entry of list)if(!map.has(nameKey(entry.name)))map.set(nameKey(entry.name),entry);
   return map;
 }

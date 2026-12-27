@@ -16,8 +16,15 @@
 <p id="status" role="status">Loading your decks…</p>
 <p id="dbStatus" role="status"></p>
 <div id="app" hidden>
-<nav class="row"><button id="tabHome">Overview</button><button id="tabDecks">Decks</button><button id="tabColl">Collection</button><button id="gallery">Gallery view</button></nav>
+<nav class="row"><button id="tabHome">Overview</button><button id="tabDecks">Decks</button><button id="tabColl">Collection</button><button id="tabBrowse">Browse cards</button><button id="gallery">Gallery view</button></nav>
 <section id="homeView"><h2>Your decks</h2><div id="tiles"></div></section>
+<section id="browseView">
+<h2>Browse cards</h2>
+<div class="row filters"><input id="bSearch" type="search" placeholder="Search name or card text" aria-label="Search all cards">
+<select id="bColor" aria-label="Color"><option value="">All colors</option></select>
+<select id="bType" aria-label="Type"><option value="">All types</option><option>Unit</option><option>Spell</option><option>Gear</option><option>Battlefield</option><option>Other</option></select></div>
+<p id="bCount"></p><div id="bList"></div><button id="bMore">Show more</button>
+</section>
 <div id="decksView">
 <section>
 <form id="newDeck" class="row"><input id="newName" placeholder="New deck name" aria-label="New deck name" required maxlength="60"><button class="main">Create deck</button></form>
@@ -77,6 +84,7 @@
 <script src="legends.js"></script>
 <script src="gallery.js"></script>
 <script src="overview.js"></script>
+<script src="browse.js"></script>
 <script src="view-deck.js"></script>
 <script src="runes.js"></script>
 <script src="view-collection.js"></script>
