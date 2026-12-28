@@ -10,9 +10,10 @@ $("from").onchange=e=>{const c=cards.find(x=>x.id===e.target.value);if(c)move(c,
 $("newDeck").onsubmit=e=>{
   e.preventDefault();
   const name=$("newName").value.trim();if(!name)return;
-  const d={id:uid(),name,created:Date.now()};
+  const d={id:uid(),name,created:Date.now()},meta=$("newMeta").checked;
+  $("newMeta").checked=false;
   decks.push(d);current=d.id;$("newName").value="";disarm();saveDeck(d);render();
-  fillFromDatabase();
+  fillFromDatabase().then(()=>{if(meta)openMeta()});
 };
 $("rename").onchange=e=>{
   const d=decks.find(x=>x.id===current),v=e.target.value.trim();

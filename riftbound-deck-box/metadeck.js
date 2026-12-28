@@ -105,14 +105,19 @@ async function loadSimDecks(d){
   let data;
   try{data=await(await fetch("metadecks")).json()}
   catch(e){note.textContent="Couldn’t read the lists. Restart the app and try again.";return}
-  if(!data.folder){note.textContent="riftboundsim folder not found. Put its path into riftboundsim_path.txt in this project.";return}
+  if(!data.folder){
+    note.textContent=data.configured===null
+      ?"riftboundsim not found. There is no file at "+data.setting+"."
+      :"No “decks” folder at the path in riftboundsim_path.txt: “"+data.configured+"”.";
+    return;
+  }
   if(!d.legend){note.textContent="Choose this deck’s legend first.";return}
   simDecks=data.decks.filter(x=>{
     const list=readList(x.text);
     return list.cards.size>5&&legendFor(list.legend||x.file)?.name===d.legend;
   });
   note.textContent=simDecks.length?simDecks.length+" list(s) found for this legend."
-    :`No list for this legend among ${data.decks.length} text files in ${data.folder}.`;
+    :`No list for this legend among ${data.decks.length} lists in ${data.folder}.`;
   if(!simDecks.length)return;
   pick.replaceChildren(...simDecks.map((x,i)=>new Option(x.file,i)));
   pick.hidden=false;pick.value="0";

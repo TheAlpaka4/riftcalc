@@ -99,3 +99,8 @@ li button.thumb{padding:0;border:0;background:none;flex:none}
 #exportBox::backdrop{background:#000a}
 #exportFields{margin-bottom:.8rem}
 #exportFields .chip{flex:none}
+
+/* Meta build box */
+#metaBox{width:min(40rem,94vw);border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:1.2rem}
+#metaBox::backdrop{background:#000a}
+#metaResult h3{margin:.8rem 0 .2rem;font-size:1rem}

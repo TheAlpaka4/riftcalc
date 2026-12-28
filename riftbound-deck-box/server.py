@@ -1,6 +1,8 @@
 """Start the deck builder and save its data to data.json in this folder."""
-import json, os, shutil, threading, time, webbrowser
+import json, os, re, shutil, threading, time, webbrowser
 from urllib.request import Request, urlopen
+
+import deckcode
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -10,8 +12,17 @@ PORT = 8765
 HOSTS = {f"localhost:{PORT}", f"127.0.0.1:{PORT}"}
 
 
-CARDDB = os.path.join(FOLDER, "carddb4.json")
+CARDDB = os.path.join(FOLDER, "carddb5.json")
 API = "https://api.riftcodex.com/cards?size=100&page="
+
+
+def code_key(text):
+    """"ogn-007a-298" and "OGN-7a" both become "OGN-7A"."""
+    match = re.match(r"([A-Za-z]+)-([A-Za-z]*?)0*(\d+)([A-Za-z*]?)", text)
+    if not match:
+        return ""
+    set_id, prefix, number, variant = match.groups()
+    return f"{set_id}-{prefix}{number}{variant.replace('*', 's')}".upper()
 
 
 def download_cards():
@@ -29,6 +40,7 @@ def download_cards():
         meta = card.get("metadata") or {}
         return any(meta.get(k) for k in ("alternate_art", "overnumbered", "signature"))
     return [{"name": c["name"],
+             "code": code_key(c.get("riftbound_id") or c.get("public_code") or ""),
              "type": (c.get("classification") or {}).get("type", ""),
              "tags": c.get("tags") or [],
              "energy": (c.get("attributes") or {}).get("energy") or 0,
@@ -54,6 +66,91 @@ def card_database():
         return f.read()
 
 
+SETTING = os.path.join(FOLDER, "riftboundsim_path.txt")
+
+
+def read_setting():
+    """The path in riftboundsim_path.txt, or None if there is no such file."""
+    for path in (SETTING, SETTING + ".txt"):
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                raw = f.read()
+            # PowerShell's ">" writes UTF-16.
+            utf16 = raw[:2] in (b"\xff\xfe", b"\xfe\xff")
+            return raw.decode("utf-16" if utf16 else "utf-8-sig", "replace").strip().strip('"')
+    return None
+
+
+def sim_folder():
+    """Where riftboundsim was downloaded."""
+    path = read_setting()
+    # A path to decks or decks\meta works too: look upwards from it.
+    for _ in range(3):
+        if path and os.path.isdir(os.path.join(path, "decks")):
+            return path
+        path = os.path.dirname(path) if path else None
+    home = os.path.expanduser("~")
+    for base in (os.path.dirname(FOLDER), os.path.dirname(os.path.dirname(FOLDER)), home,
+                 *(os.path.join(home, n) for n in ("Documents", "Downloads", "Desktop"))):
+        for name in ("riftboundsim", "riftboundsim-main"):
+            if os.path.isdir(os.path.join(base, name, "decks")):
+                return os.path.join(base, name)
+    return None
+
+
+def coded_decks(value):
+    """Every entry with a deck code, anywhere inside a JSON file."""
+    if isinstance(value, dict):
+        if isinstance(value.get("code"), str):
+            yield value
+        value = list(value.values())
+    if isinstance(value, list):
+        for item in value:
+            yield from coded_decks(item)
+
+
+def code_to_text(code, names):
+    main, _ = deckcode.decode(code)
+    lines = []
+    for card, copies in main:
+        key = code_key(card)
+        # An unknown alternate printing falls back to the regular card.
+        name = names.get(key) or names.get(key.rstrip("ABCS"))
+        lines.append(f"{copies} {name}" if name else f"Unknown card {card}")
+    return "\n".join(lines)
+
+
+def meta_decks():
+    """All deck lists that come with riftboundsim, as text."""
+    folder, found = sim_folder(), []
+    result = {"folder": folder, "decks": found, "setting": SETTING, "configured": read_setting()}
+    if not folder:
+        return result
+    names = {c["code"]: c["name"] for c in json.loads(card_database())}
+    decks = os.path.join(folder, "decks")
+    for root, _, files in os.walk(decks):
+        for name in sorted(files):
+            path = os.path.join(root, name)
+            label = os.path.relpath(path, decks).rsplit(".", 1)[0].replace(os.sep, " / ")
+            if name.lower().endswith(".txt"):
+                with open(path, encoding="utf-8-sig", errors="replace") as f:
+                    found.append({"file": label, "text": f.read(20000)})
+            elif name.lower().endswith(".json"):
+                try:
+                    with open(path, encoding="utf-8-sig") as f:
+                        entries = list(coded_decks(json.load(f)))
+                except ValueError:
+                    continue
+                for entry in entries:
+                    try:
+                        text = code_to_text(entry["code"], names)
+                    except Exception:  # a code this decoder can't read
+                        continue
+                    title = " - ".join(str(entry[k]) for k in ("legend", "title", "event") if entry.get(k))
+                    found.append({"file": f"{label}: {title}", "text": text})
+    return result
+
+
 # Each open Deck Box tab keeps one connection to /alive.
 lock = threading.Lock()
 tabs = 0
@@ -70,6 +167,16 @@ class Handler(SimpleHTTPRequestHandler):
         pass
 
     def do_GET(self):
+        if self.path == "/metadecks":
+            try:
+                body = json.dumps(meta_decks()).encode()
+            except OSError:  # no card list and no internet
+                return self.send_error(502)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            return self.wfile.write(body)
         if self.path == "/carddb":
             try:
                 body = card_database()
@@ -135,7 +242,7 @@ if __name__ == "__main__":
         webbrowser.open(url)  # already running
         raise SystemExit
     # Remove card lists left over from older versions of the app.
-    for old in ("carddb.json", "carddb2.json", "carddb3.json"):
+    for old in ("carddb.json", "carddb2.json", "carddb3.json", "carddb4.json"):
         path = os.path.join(FOLDER, old)
         if os.path.exists(path):
             os.remove(path)
